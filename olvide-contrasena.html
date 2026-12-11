@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuperar contraseña — Tienda de Zapatos Online</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/logo.svg">
+<link rel="apple-touch-icon" href="img/logo/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="pantalla-auth">
+  <a href="index.html" class="auth-logo" aria-label="Ir al inicio">
+    <img src="img/logo/logo.svg" alt="Logo de Tienda de Zapatos Online" width="76" height="76">
+  </a>
+  <div class="tarjeta-auth">
+    <h1>Recupera tu contraseña</h1>
+    <p class="subtitulo">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña</p>
+
+    <form id="formulario-recuperar">
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" placeholder="tucorreo@gmail.com" autocomplete="email" required>
+      </div>
+      <button type="submit" class="boton-auth" id="boton-enviar">Enviar enlace</button>
+      <div class="mensaje-auth" id="mensaje" role="status"></div>
+    </form>
+
+    <p class="enlace-auth"><a href="login.html">Volver a iniciar sesión</a></p>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  const formulario = document.getElementById("formulario-recuperar");
+  const botonEnviar = document.getElementById("boton-enviar");
+  const mensaje = document.getElementById("mensaje");
+
+  function mostrarMensaje(texto, tipo) {
+    mensaje.textContent = texto;
+    mensaje.className = `mensaje-auth visible ${tipo}`;
+  }
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const correo = document.getElementById("correo").value.trim().toLowerCase();
+
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Enviando...";
+    try {
+      await solicitarRecuperacion(correo);
+      // Mensaje genérico a propósito: no revela si el correo existe o no.
+      mostrarMensaje("Si el correo está registrado, te enviamos un enlace. Revisa tu bandeja de entrada y la carpeta de spam. El enlace dura 30 minutos.", "exito");
+    } catch (error) {
+      mostrarMensaje("No se pudo conectar con el servicio. Verifica que el backend esté corriendo en " + API_BASE_URL, "error");
+    } finally {
+      botonEnviar.disabled = false;
+      botonEnviar.textContent = "Enviar enlace";
+    }
+  });
+</script>
+</body>
+</html>

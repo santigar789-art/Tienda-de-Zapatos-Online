@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historial de ventas — Tienda de Zapatos Online</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/logo.svg">
+<link rel="apple-touch-icon" href="img/logo/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<main class="pagina-historial">
+  <div class="historial-cabecera">
+    <h1>Historial de ventas</h1>
+    <a href="index.html">← Volver a la tienda</a>
+  </div>
+
+  <div class="historial-resumen" id="resumen" hidden></div>
+  <div id="lista-ventas"></div>
+</main>
+
+<script src="js/auth.js"></script>
+<script>
+  const CLAVE_HISTORIAL = "historialVentasTienda";
+  const cop = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
+  const fechaFmt = new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeStyle: "short" });
+
+  const usuario = obtenerSesion() || "";
+  let ventas = [];
+  try { ventas = (JSON.parse(localStorage.getItem(CLAVE_HISTORIAL)) || []).filter((v) => v.usuario === usuario); } catch (e) {}
+
+  const lista = document.getElementById("lista-ventas");
+
+  if (!ventas.length) {
+    lista.innerHTML = `<p class="historial-vacio">Aún no hay ventas registradas${usuario ? "" : " en este navegador"}.
+      ${usuario ? "" : `<br><a href="login.html">Inicia sesión</a> para ver las compras de tu cuenta.`}
+      <br><a href="index.html">Ir al catálogo</a></p>`;
+  } else {
+    const unidades = ventas.reduce((s, v) => s + v.productos.reduce((a, p) => a + p.cantidad, 0), 0);
+    const totalVendido = ventas.reduce((s, v) => s + v.total, 0);
+    const totalIva = ventas.reduce((s, v) => s + (v.iva || 0), 0);
+    const resumen = document.getElementById("resumen");
+    resumen.hidden = false;
+    resumen.innerHTML = `
+      <div><span>Pedidos</span><strong>${ventas.length}</strong></div>
+      <div><span>Unidades</span><strong>${unidades}</strong></div>
+      <div><span>IVA acumulado</span><strong>${cop.format(totalIva)}</strong></div>
+      <div><span>Total vendido</span><strong>${cop.format(totalVendido)}</strong></div>`;
+
+    lista.innerHTML = ventas.map((v) => {
+      const n = v.productos.reduce((a, p) => a + p.cantidad, 0);
+      const etiquetaIva = `IVA (${Math.round((v.tasaIva || 0) * 100)} %)${v.ivaIncluido ? " incluido" : ""}`;
+      return `
+      <details class="venta">
+        <summary>
+          <span><strong>${escaparHtml(v.referencia)}</strong><small>${fechaFmt.format(new Date(v.fecha))}</small></span>
+          <span>${n} ${n === 1 ? "producto" : "productos"}<small>${escaparHtml(v.metodo)}</small></span>
+          <span class="venta-total">${cop.format(v.total)}</span>
+        </summary>
+        <div class="venta-detalle">
+          <ul>
+            ${v.productos.map((p) => `
+              <li><span>${escaparHtml(p.nombre)}
+                <small>${[p.talla && "Talla " + p.talla, p.color].filter(Boolean).map(escaparHtml).join(" · ")} × ${p.cantidad}</small></span>
+                <span>${cop.format(p.precio * p.cantidad)}</span></li>`).join("")}
+          </ul>
+          <dl>
+            <div><dt>Subtotal</dt><dd>${cop.format(v.subtotal)}</dd></div>
+            <div><dt>Envío</dt><dd>${v.costoEnvio ? cop.format(v.costoEnvio) : "Gratis"}</dd></div>
+            <div><dt>${etiquetaIva}</dt><dd>${cop.format(v.iva || 0)}</dd></div>
+            <div class="total-final"><dt>Total</dt><dd>${cop.format(v.total)}</dd></div>
+          </dl>
+          <p>Cliente: ${escaparHtml(v.cliente.nombre)} · Entrega en ${escaparHtml(v.envio.ciudad)}, ${escaparHtml(v.envio.direccion)}</p>
+        </div>
+      </details>`;
+    }).join("");
+  }
+</script>
+</body>
+</html>

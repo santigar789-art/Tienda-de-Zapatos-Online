@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tienda de Zapatos Online">
+  <title>Tienda de Zapatos Online</title>
+  <circle cx="60" cy="60" r="58" fill="#FFFFFF"/>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#0F3D91" stroke-width="3"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#1E5FBF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <!-- Zapato (tenis visto de lado) -->
+  <g transform="translate(10 12)">
+    <!-- parte superior -->
+    <path d="M22 34 C20 34 19 36 19 39 L19 62 L92 62 C92 54 86 50 78 48 C70 46 64 44 59 38 L52 30 C49 27 45 27 43 30 L40 36 C35 41 29 39 22 34 Z" fill="#1E5FBF"/>
+    <!-- franja lateral -->
+    <path d="M30 58 C40 52 52 50 66 56 L72 58 L30 58 Z" fill="#FFFFFF" opacity="0.9"/>
+    <!-- cordones -->
+    <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
+      <line x1="50" y1="35" x2="56" y2="40"/>
+      <line x1="56" y1="40" x2="63" y2="44"/>
+      <line x1="46" y1="39" x2="52" y2="44"/>
+    </g>
+    <!-- suela -->
+    <path d="M15 60 H94 V66 Q94 73 87 73 H22 Q15 73 15 66 Z" fill="#0F3D91"/>
+    <line x1="22" y1="68.5" x2="86" y2="68.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 5"/>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nueva contraseña — Tienda de Zapatos Online</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/logo.svg">
+<link rel="apple-touch-icon" href="img/logo/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="pantalla-auth">
+  <a href="index.html" class="auth-logo" aria-label="Ir al inicio">
+    <img src="img/logo/logo.svg" alt="Logo de Tienda de Zapatos Online" width="76" height="76">
+  </a>
+  <div class="tarjeta-auth">
+    <h1>Crea una nueva contraseña</h1>
+    <p class="subtitulo">Elige una contraseña nueva para tu cuenta</p>
+
+    <form id="formulario-restablecer">
+      <div class="campo">
+        <label for="nueva">Nueva contraseña</label>
+        <input type="password" id="nueva" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required minlength="6">
+      </div>
+      <div class="campo">
+        <label for="confirmar">Confirmar contraseña</label>
+        <input type="password" id="confirmar" placeholder="Repite tu contraseña" autocomplete="new-password" required minlength="6">
+      </div>
+      <button type="submit" class="boton-auth" id="boton-enviar">Guardar contraseña</button>
+      <div class="mensaje-auth" id="mensaje" role="status"></div>
+    </form>
+
+    <p class="enlace-auth"><a href="login.html">Volver a iniciar sesión</a></p>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  const formulario = document.getElementById("formulario-restablecer");
+  const botonEnviar = document.getElementById("boton-enviar");
+  const mensaje = document.getElementById("mensaje");
+  const token = new URLSearchParams(window.location.search).get("token");
+
+  function mostrarMensaje(texto, tipo) {
+    mensaje.textContent = texto;
+    mensaje.className = `mensaje-auth visible ${tipo}`;
+  }
+
+  if (!token) {
+    formulario.hidden = true;
+    mostrarMensaje("El enlace no es válido. Solicita uno nuevo desde «¿Olvidaste tu contraseña?».", "error");
+  }
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const nueva = document.getElementById("nueva").value;
+    const confirmar = document.getElementById("confirmar").value;
+
+    if (nueva !== confirmar) { mostrarMensaje("Las contraseñas no coinciden.", "error"); return; }
+
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Guardando...";
+    try {
+      const resultado = await restablecerContrasena(token, nueva);
+      if (resultado.exito) {
+        mostrarMensaje("Contraseña actualizada. Redirigiendo al inicio de sesión...", "exito");
+        setTimeout(() => { window.location.href = "login.html"; }, 1500);
+      } else {
+        mostrarMensaje(resultado.mensaje || "El enlace venció o ya fue usado. Solicita uno nuevo.", "error");
+      }
+    } catch (error) {
+      mostrarMensaje("No se pudo conectar con el servicio. Verifica que el backend esté corriendo en " + API_BASE_URL, "error");
+    } finally {
+      botonEnviar.disabled = false;
+      botonEnviar.textContent = "Guardar contraseña";
+    }
+  });
+</script>
+</body>
+</html>

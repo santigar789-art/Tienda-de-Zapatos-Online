@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda de Zapatos Online</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/logo.svg">
+<link rel="apple-touch-icon" href="img/logo/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor barra-nav">
+    <a href="index.html" class="marca">
+      <img class="marca-logo" src="img/logo/logo.svg" alt="Logo de Tienda de Zapatos Online" width="52" height="52">
+      <span class="marca-texto">
+        <span class="nombre">Tienda de Zapatos Online</span>
+        <span class="lema">CALZADO PARA CADA PASO</span>
+      </span>
+    </a>
+
+    <nav class="enlaces-nav">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="#categorias">Catálogo</a>
+      <a href="#confianza">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="acciones-nav">
+      <button class="boton-carrito" aria-label="Carrito de compras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="contador-carrito" data-contador-carrito>0</span>
+      </button>
+
+      <div data-icono-usuario></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="contenedor hero-grid">
+    <div class="hero-texto">
+      <p class="ojo">NUEVA COLECCIÓN</p>
+      <h1>Zapatos que acompañan cada camino que decidas tomar</h1>
+      <p>Descubre tenis, botas, sandalias y tacones seleccionados para que camines con comodidad y estilo, con envíos a todo el país.</p>
+      <a href="#categorias" class="boton-primario">Ver catálogo</a>
+      <a href="registro.html" class="boton-secundario">Crear cuenta</a>
+    </div>
+
+    <div class="hero-figura">
+      <img data-portada="Tenis" alt="Tenis de la nueva colección">
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion-categorias" id="categorias">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <div>
+        <h2>Compra por categoría</h2>
+        <p>Cada estilo con su propia colección</p>
+      </div>
+    </div>
+    <div class="rejilla-categorias">
+      <a href="#catalogo" class="tarjeta-categoria" role="button" aria-pressed="false" data-ir-categoria="Tenis"><div class="imagen-categoria"><img data-portada="Tenis" alt="Tenis"></div><span>Tenis</span></a>
+      <a href="#catalogo" class="tarjeta-categoria" role="button" aria-pressed="false" data-ir-categoria="Botas"><div class="imagen-categoria"><img data-portada="Botas" alt="Botas"></div><span>Botas</span></a>
+      <a href="#catalogo" class="tarjeta-categoria" role="button" aria-pressed="false" data-ir-categoria="Sandalias"><div class="imagen-categoria"><img data-portada="Sandalias" alt="Sandalias"></div><span>Sandalias</span></a>
+      <a href="#catalogo" class="tarjeta-categoria" role="button" aria-pressed="false" data-ir-categoria="Tacones"><div class="imagen-categoria"><img data-portada="Tacones" alt="Tacones"></div><span>Tacones</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="catalogo" hidden>
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <div>
+        <h2 id="titulo-catalogo"></h2>
+      </div>
+    </div>
+
+    <div class="rejilla-productos" id="rejilla-productos"></div>
+  </div>
+</section>
+
+<section class="franja-confianza cinta" id="confianza" aria-label="Información de la tienda">
+  <div class="cinta-pista">
+    <span class="cinta-item"><strong>Envío en 24–48 horas</strong><span>A todas las ciudades principales del país.</span></span>
+    <span class="cinta-sep" aria-hidden="true"></span>
+    <span class="cinta-item"><strong>Cambios sin costo</strong><span>30 días para cambiar tu talla sin preguntas.</span></span>
+    <span class="cinta-sep" aria-hidden="true"></span>
+    <span class="cinta-item"><strong>Pago seguro</strong><span>Tus datos siempre protegidos en cada compra.</span></span>
+  </div>
+</section>
+
+<footer class="pie" id="contacto">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div class="pie-marca">
+        <a href="index.html" class="pie-logo-enlace" aria-label="Ir al inicio">
+          <img class="pie-logo" src="img/logo/logo.svg" alt="Logo de Tienda de Zapatos Online" width="64" height="64">
+        </a>
+        <h4>Tienda de Zapatos Online</h4>
+        <p style="color: var(--texto-suave); font-size: 0.88rem;">Calzado cómodo y con estilo, pensado para cada paso de tu día.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#categorias">Catálogo</a></li>
+          <li><a href="#confianza">Nosotros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cuenta</h4>
+        <ul>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="registro.html">Crear cuenta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hola@tiendadezapatosonline.com">hola@tiendadezapatosonline.com</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-abajo">© 2026 Tienda de Zapatos Online. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>
